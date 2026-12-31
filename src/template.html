@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurnixVariaTensor — Node-Based Plain-Text Tensor Builder</title>
+  <meta name="description" content="TurnixVariaTensor — Zero-bloat WebGPU node-based multi-dimensional plain-text tensor studio with TSV per-node plain text files and built-in version history." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='1.5 0.6 61 61' fill='none' aria-label='Turnix (Turnix varia %C2%B7 16px Favicon Head) - Turnix varia Face Favicon'%3E%3Cg fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='7.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M 29.5 10.2 C 27.5 5.4 30.8 4.2 32.4 8.6 C 34.2 4.6 37.4 5.8 35.0 10.4 Z' /%3E%3Cpath d='M 32 9.5 C 47.5 9.5 57.5 18.8 58.2 33.8 C 58.8 47.4 48.2 56.2 32 56.2 C 15.8 56.2 5.2 47.4 5.8 33.8 C 6.5 18.8 16.5 9.5 32 9.5 Z' /%3E%3C/g%3E%3Cpath d='M 29.5 10.2 C 27.5 5.4 30.8 4.2 32.4 8.6 C 34.2 4.6 37.4 5.8 35.0 10.4 Z' fill='%23322C2A' stroke='%23322C2A' stroke-width='2.0' stroke-linejoin='round' /%3E%3Cpath d='M 32 9.5 C 47.5 9.5 57.5 18.8 58.2 33.8 C 58.8 47.4 48.2 56.2 32 56.2 C 15.8 56.2 5.2 47.4 5.8 33.8 C 6.5 18.8 16.5 9.5 32 9.5 Z' fill='%23322C2A' /%3E%3Cpath d='M 6.0 34.2 C 11.5 31.8 18.2 34.5 21.6 41.2 C 23.8 46.2 22.8 51.8 19.8 54.4 C 11.2 51.6 5.6 44.2 6.0 34.2 Z M 58.0 34.2 C 52.5 31.8 45.8 34.5 42.4 41.2 C 40.2 46.2 41.2 51.8 44.2 54.4 C 52.8 51.6 58.4 44.2 58.0 34.2 Z' fill='%23C44D3B' /%3E%3Cpath d='M 22.2 41.5 C 25.4 38.2 38.6 38.2 41.8 41.5 C 43.2 48.2 39.2 55.6 32 55.8 C 24.8 55.6 20.8 48.2 22.2 41.5 Z' fill='%23FAF6F0' /%3E%3Ccircle cx='22.5' cy='16.5' r='1.9' fill='%23FAF6F0' /%3E%3Ccircle cx='41.5' cy='16.5' r='1.9' fill='%23FAF6F0' /%3E%3Ccircle cx='27.2' cy='13.8' r='1.55' fill='%23FAF6F0' /%3E%3Ccircle cx='36.8' cy='13.8' r='1.55' fill='%23FAF6F0' /%3E%3Ccircle cx='32' cy='17.8' r='2.1' fill='%230284C7' /%3E%3Cpath d='M 32 9.5 C 47.5 9.5 57.5 18.8 58.2 33.8 C 58.8 47.4 48.2 56.2 32 56.2 C 15.8 56.2 5.2 47.4 5.8 33.8 C 6.5 18.8 16.5 9.5 32 9.5 Z' stroke='%23322C2A' stroke-width='2.0' /%3E%3Ccircle cx='19.2' cy='28.8' r='5.38' fill='%23EFE7DC' /%3E%3Ccircle cx='19.2' cy='28.8' r='4.3' fill='%23141413' /%3E%3Ccircle cx='18.1' cy='27.42' r='1.63' fill='%23FFFFFF' /%3E%3Ccircle cx='44.8' cy='28.8' r='5.38' fill='%23EFE7DC' /%3E%3Ccircle cx='44.8' cy='28.8' r='4.3' fill='%23141413' /%3E%3Ccircle cx='43.7' cy='27.42' r='1.63' fill='%23FFFFFF' /%3E%3Cpath d='M 32 30.2 C 36.4 30.2 38.4 33.8 38.4 36.2 C 38.4 39.2 35.4 42.4 32 43.2 C 28.6 42.4 25.6 39.2 25.6 36.2 C 25.6 33.8 27.6 30.2 32 30.2 Z' fill='%237C8896' stroke='%23322C2A' stroke-width='1.3' /%3E%3Cpath d='M 26.4 36.6 Q 32 38.8 37.6 36.6' stroke='%23322C2A' stroke-width='1.25' stroke-linecap='round' /%3E%3C/svg%3E" />
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Engineering Toolbar: Left-aligned Brand + File Actions + History Actions -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-logo" data-icon="appLogo"></span>
+          <h1 id="app-title">TurnixVariaTensor</h1>
+        </div>
+        <div class="toolbar-group" role="toolbar" aria-label="File and History Actions">
+          <select
+            class="input workspace-select"
+            id="workspace-select"
+            name="workspace"
+            aria-label="Switch workspace"
+            title="Switch between isolated workspaces"
+          ></select>
+          <button type="button" class="btn" id="btn-mount-dir" title="Open Local Disk Folder as Separate Workspace (reads & writes plain-text .txt node files)">
+            <span data-icon="disk"></span> <span id="mount-label">Disk Folder</span>
+          </button>
+          <button type="button" class="btn" id="btn-import-txt" title="Import .txt Node Files">
+            <span data-icon="upload"></span> Import .txt
+          </button>
+          <button type="button" class="btn" id="btn-export-txt" title="Export All Nodes as Plain-Text .txt Files">
+            <span data-icon="download"></span> Export .txt
+          </button>
+          <input type="file" id="file-import-input" accept=".txt,.tsv" multiple hidden />
+          <div class="sep-v"></div>
+          <button type="button" class="btn" id="btn-git-history" title="Open Version History & Plain-Text Changes">
+            <span data-icon="history"></span> Versions (<span id="git-count">0</span>)
+          </button>
+          <button type="button" class="btn btn-icon" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+            <span data-icon="undo"></span>
+          </button>
+          <button type="button" class="btn btn-icon" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo">
+            <span data-icon="redo"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Split Workspace -->
+    <main class="workspace inspector-closed" id="workspace">
+      <!-- Left Side Panel: Plain-Text Node File Tree + Version Box -->
+      <aside class="side-panel" id="tree-panel" aria-label="Node Files Tree">
+        <div class="panel-header">
+          <span>Node .txt Tree</span>
+          <div class="toolbar-group">
+            <button type="button" class="mini-btn" id="btn-tree-add-node" title="New .txt Node" aria-label="New Node">
+              <span data-icon="add"></span>
+            </button>
+            <button type="button" class="mini-btn" id="btn-tree-add-folder" title="New Folder" aria-label="New Folder">
+              <span data-icon="createFolder"></span>
+            </button>
+          </div>
+        </div>
+        <div class="tree-scroll" id="file-tree" role="tree" aria-label="Plain-text node files"></div>
+
+        <!-- Inline New Version Bar -->
+        <div class="git-box">
+          <div class="git-box-top">
+            <span id="git-head-label">current: none</span>
+            <span id="git-dirty-badge">unsaved</span>
+          </div>
+          <form class="git-commit-row" id="git-quick-form">
+            <input type="text" class="input" id="git-msg-input" placeholder="Change log..." style="flex:1" aria-label="Change log" />
+            <button type="submit" class="btn" id="btn-git-commit" title="Save all .txt files as a new version">
+              <span data-icon="gitCommit"></span> New Version
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <div class="splitter" id="left-splitter" role="separator" aria-orientation="vertical" aria-label="Resize file tree"></div>
+
+      <!-- Center WebGPU Node Canvas + Synchronized Actual Vector Text Layer -->
+      <section class="canvas-stage" id="canvas-stage" aria-label="Tensor Node Graph Canvas">
+        <div class="canvas-watermark" data-icon="watermark" aria-hidden="true"></div>
+        <canvas id="tensor-canvas"></canvas>
+        <svg
+          class="canvas-text-layer"
+          id="canvas-text-layer"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          pointer-events="none"
+          aria-hidden="true"
+        >
+          <defs id="canvas-text-defs"></defs>
+          <g id="canvas-text-nodes"></g>
+        </svg>
+
+        <div class="wire-entangle-badge" id="wire-entangle-badge" data-icon="entangleChicks" aria-hidden="true" hidden></div>
+
+        <div class="canvas-hud-top-left" role="toolbar" aria-label="Node Controls">
+          <button type="button" class="btn btn-primary" id="btn-new-node" title="Add New Node (N)">
+            <span data-icon="add"></span> New Node
+          </button>
+          <button type="button" class="btn" id="btn-duplicate" title="Duplicate Selected Node (Ctrl+D)">
+            <span data-icon="copy"></span> Duplicate
+          </button>
+        </div>
+
+        <div class="canvas-hud-top-right" role="toolbar" aria-label="Canvas View Controls">
+          <button type="button" class="btn is-toggled" id="btn-grid" title="Toggle Background Grid (G)" aria-pressed="true">
+            <span data-icon="grid"></span> Grid
+          </button>
+          <button type="button" class="btn" id="btn-fit" title="Fit All Nodes in View (F)">
+            <span data-icon="fit"></span> Fit
+          </button>
+        </div>
+
+        <div class="canvas-hint" id="canvas-hint">
+          Middle-drag or empty-drag to pan · Drag edge to connect · Double click node to inspect
+        </div>
+
+        <div class="canvas-hud-bottom-right" id="canvas-hud-stats" aria-label="Canvas Statistics">
+          <span class="hud-stat-line" id="status-stats">0/0 nodes on canvas · 0 selected · Zoom 100%</span>
+        </div>
+      </section>
+
+      <div class="splitter" id="right-splitter" role="separator" aria-orientation="vertical" aria-label="Resize inspector"></div>
+
+      <!-- Right Side Panel: Double Click Node Content Inspector -->
+      <aside class="side-panel" id="inspector-panel" aria-label="Node Content Inspector">
+        <div class="panel-watermark" data-icon="inspectorWatermark" aria-hidden="true"></div>
+        <div class="panel-header">
+          <span id="insp-header-title">Node Inspector</span>
+          <div class="toolbar-group">
+            <button type="button" class="mini-btn" id="btn-fullscreen-inspector" aria-pressed="false" title="Full Screen Right Panel (Esc to exit)" aria-label="Full Screen Right Panel">
+              <span data-icon="fullscreen"></span>
+            </button>
+            <button type="button" class="mini-btn" id="btn-close-inspector" title="Close Inspector" aria-label="Close Inspector">
+              <span data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-meta" id="inspector-meta">
+          <div class="field-grid">
+            <span class="field-label">Unique ID</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <code id="insp-node-id" class="insp-id-code">—</code>
+              <button type="button" class="btn" id="btn-insp-dup" title="Duplicate this node with a new unique ID">
+                <span data-icon="copy"></span> Duplicate
+              </button>
+            </div>
+
+            <span class="field-label" id="insp-mode-label">Mode</span>
+            <div class="mode-switch-group" role="group" aria-labelledby="insp-mode-label">
+              <button type="button" class="btn btn-sm mode-btn" id="btn-mode-tensor" aria-pressed="true" title="Tensor mode: Cartesian product of up to 3 input nodes">
+                <span data-icon="tensorMode"></span> Tensor
+              </button>
+              <button type="button" class="btn btn-sm mode-btn" id="btn-mode-superposition" aria-pressed="false" title="Superposition mode: Join 2 or more input nodes directly without producing a tensor">
+                <span data-icon="superposition"></span> Superposition
+              </button>
+            </div>
+
+            <label class="field-label" for="insp-name">Name</label>
+            <div class="editable-field">
+              <input type="text" class="input" id="insp-name" maxlength="127" />
+              <span class="editable-pen" data-icon="pen" title="Editable node name (max 127 characters)"></span>
+            </div>
+
+            <label class="field-label" for="insp-folder">Folder</label>
+            <div class="editable-field folder-combo" id="insp-folder-combo">
+              <input
+                type="text"
+                class="input"
+                id="insp-folder"
+                maxlength="127"
+                placeholder="root"
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="insp-folder-menu"
+              />
+              <button
+                type="button"
+                class="combo-toggle-btn"
+                id="btn-folder-dropdown"
+                title="Select from existing folders"
+                aria-label="Select from existing folders"
+                tabindex="-1"
+              >
+                <span data-icon="chevronDown"></span>
+              </button>
+              <span class="editable-pen" data-icon="pen" title="Editable folder path (max 127 characters)"></span>
+              <div class="folder-dropdown" id="insp-folder-menu" role="listbox" aria-label="Available folders" hidden></div>
+            </div>
+
+            <label class="field-label" for="insp-join">Join Sep</label>
+            <div style="display:flex;gap:4px">
+              <select class="input" id="insp-join-preset" style="width:98px" aria-label="Join separator preset">
+                <option value="">None ("")</option>
+                <option value=" ">Space (" ")</option>
+                <option value="_">Underscore (_)</option>
+                <option value="-">Hyphen (-)</option>
+                <option value="/">Slash (/)</option>
+                <option value=", ">Comma (, )</option>
+                <option value="__custom__">Custom…</option>
+              </select>
+              <div class="editable-field">
+                <input type="text" class="input" id="insp-join" placeholder='""' style="font-family:var(--font-mono)" aria-label="Custom join string" />
+                <span class="editable-pen" data-icon="pen" title="Editable custom separator"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ports-summary" id="insp-ports" title="Drag rows to swap Dim 1 / Dim 2 / Dim 3 input order"></div>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="list" role="tab" aria-selected="true" id="tab-btn-list">List (0/1)</button>
+          <button type="button" class="tab-btn" data-tab="matrix" role="tab" aria-selected="false" id="tab-btn-matrix">Tensor Grid</button>
+          <button type="button" class="tab-btn" data-tab="raw" role="tab" aria-selected="false" id="tab-btn-raw">Raw .txt</button>
+        </div>
+
+        <!-- Add New Plain Text Content Form -->
+        <form class="add-row-bar" id="add-content-form">
+          <input type="text" class="input" id="new-content-input" placeholder="Add new plain text string..." title="Separate items with Tab to batch append" style="flex:1" aria-label="New plain text content" />
+          <button type="submit" class="btn btn-primary" id="btn-add-content">
+            <span data-icon="add"></span> Add
+          </button>
+        </form>
+
+        <div class="bulk-bar" id="insp-bulk-bar">
+          <div class="bulk-left">
+            <span class="bulk-line-count" id="insp-line-count" title="0 lines" aria-label="Number of lines">0</span>
+            <label class="bulk-cb-col" for="insp-select-all" title="Select / Clear all visible entries (Shift+Click rows for range)">
+              <input type="checkbox" class="row-sel-cb" id="insp-select-all" aria-label="Select all visible entries" />
+            </label>
+            <input type="search" class="input input-sm" id="insp-filter" placeholder="Filter..." style="flex:1" aria-label="Filter items" />
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btn-all-on" title="Set ON (1) for selected or all">All ON</button>
+            <button type="button" class="btn btn-sm" id="btn-all-off" title="Set OFF (0) for selected or all">All OFF</button>
+            <button type="button" class="btn btn-sm" id="btn-invert-on" title="Invert state for selected or all">Invert</button>
+            <button type="button" class="btn btn-icon btn-sm-icon btn-danger" id="btn-del-rows" title="Delete selected manual entries" aria-label="Delete selected entries" disabled>
+              <span data-icon="trash"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-body" id="inspector-body"></div>
+      </aside>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="statusbar">
+      <span id="status-msg">Ready — Double click any node to edit 0/1 entries; right click for context menu.</span>
+      <span class="statusbar-sys" aria-label="System Telemetry">
+        <span class="sys-stat gpu-active" id="gpu-badge">WebGPU</span>
+        <span>·</span>
+        <button type="button" class="sys-stat sys-stat-btn" id="dpi-badge" title="Click to cycle UI scale: 1.0x · 1.25x · 1.5x · 1.75x · 2.0x">1.0x DPR</button>
+        <span>·</span>
+        <span class="sys-stat sys-fps" id="fps-counter">60 FPS</span>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Cursor-Anchored Native Popover Context Menu -->
+  <span class="menu-anchor" id="ctx-anchor"></span>
+  <div popover id="ctx-menu" role="menu" aria-label="Canvas Context Menu">
+    <div class="ctx-list">
+      <button type="button" class="ctx-btn" data-cmd="copy" id="ctx-copy">
+        <span class="ctx-btn-left"><span data-icon="copy"></span> Copy</span>
+        <span class="ctx-kbd">Ctrl+C</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="cut" id="ctx-cut">
+        <span class="ctx-btn-left"><span data-icon="cut"></span> Cut</span>
+        <span class="ctx-kbd">Ctrl+X</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="paste" id="ctx-paste">
+        <span class="ctx-btn-left"><span data-icon="paste"></span> Paste</span>
+        <span class="ctx-kbd">Ctrl+V</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="duplicate" id="ctx-duplicate">
+        <span class="ctx-btn-left"><span data-icon="copy"></span> Duplicate</span>
+        <span class="ctx-kbd">Ctrl+D</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="delete" id="ctx-delete">
+        <span class="ctx-btn-left"><span data-icon="trash"></span> Delete</span>
+        <span class="ctx-kbd">Del</span>
+      </button>
+      <div class="ctx-sep"></div>
+      <button type="button" class="ctx-btn" data-cmd="undo" id="ctx-undo">
+        <span class="ctx-btn-left"><span data-icon="undo"></span> Undo</span>
+        <span class="ctx-kbd">Ctrl+Z</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="redo" id="ctx-redo">
+        <span class="ctx-btn-left"><span data-icon="redo"></span> Redo</span>
+        <span class="ctx-kbd">Ctrl+Y</span>
+      </button>
+      <div class="ctx-sep"></div>
+      <button type="button" class="ctx-btn" data-cmd="new-node" id="ctx-new-node">
+        <span class="ctx-btn-left"><span data-icon="add"></span> New Node Here</span>
+        <span class="ctx-kbd">N</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="superposition-mode" id="ctx-superposition">
+        <span class="ctx-btn-left"><span data-icon="superposition"></span> Superposition Mode</span>
+        <span class="ctx-kbd" id="ctx-superposition-badge">OFF</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="plain-view" id="ctx-plain-view">
+        <span class="ctx-btn-left"><span data-icon="grid"></span> Plain View for Node</span>
+        <span class="ctx-kbd" id="ctx-plain-badge">OFF</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="inspect" id="ctx-inspect">
+        <span class="ctx-btn-left"><span data-icon="fileTxt"></span> Open Content Panel</span>
+        <span class="ctx-kbd">Double click</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="inspect-fullscreen" id="ctx-inspect-fullscreen">
+        <span class="ctx-btn-left"><span data-icon="fullscreen"></span> Open Content Panel Full Screen</span>
+        <span class="ctx-kbd">Full</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="copy-tsv" id="ctx-copy-tsv">
+        <span class="ctx-btn-left"><span data-icon="check"></span> Copy Active Tensor Strings</span>
+        <span class="ctx-kbd">TSV</span>
+      </button>
+      <button type="button" class="ctx-btn" data-cmd="export-active-txt" id="ctx-export-active-txt">
+        <span class="ctx-btn-left"><span data-icon="download"></span> Export Active Item to txt</span>
+        <span class="ctx-kbd">.txt</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Native Modal Dialog: Version History & Plain-Text Change Log Viewer -->
+  <dialog id="git-dialog" closedby="any" aria-labelledby="git-dialog-title">
+    <div class="dialog-box">
+      <div class="dialog-watermark" data-icon="versionWatermark" aria-hidden="true"></div>
+      <div class="dialog-hdr dialog-hdr-branded">
+        <div class="dialog-title-brand">
+          <span class="brand-logo" data-icon="versionBird"></span>
+          <h1 id="git-dialog-title">Version History (.txt + TSV)</h1>
+        </div>
+        <form method="dialog"><button class="btn btn-icon" value="close" aria-label="Close Version History"><span data-icon="close"></span></button></form>
+      </div>
+      <div class="dialog-content">
+        <div class="toolbar-group">
+          <button type="button" class="btn" id="btn-git-diff-working">Current Changes</button>
+          <button type="button" class="btn btn-primary" id="btn-git-checkout" disabled>Use Selected Version</button>
+        </div>
+        <div class="git-layout">
+          <div class="commit-list" id="git-commit-list"></div>
+          <div class="diff-viewer" id="git-diff-view"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Create Node / Folder Prompt (No blocking window.prompt!) -->
+  <dialog id="prompt-dialog" closedby="any" aria-labelledby="prompt-dialog-title">
+    <form method="dialog" class="dialog-box dialog-sm" id="prompt-dialog-form">
+      <div class="dialog-hdr">
+        <h1 id="prompt-dialog-title">Create New Node</h1>
+        <button class="btn btn-icon" value="cancel" type="submit" aria-label="Cancel"><span data-icon="close"></span></button>
+      </div>
+      <div class="dialog-content">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.82rem">
+          <span id="prompt-dialog-label">Node Display Name</span>
+          <input type="text" class="input" id="prompt-dialog-input" maxlength="127" autofocus />
+        </label>
+        <div style="display:none;flex-direction:column;gap:5px;font-size:0.82rem" id="prompt-mode-wrap">
+          <span id="prompt-mode-label">Node Mode</span>
+          <div class="mode-switch-group" role="group" aria-labelledby="prompt-mode-label">
+            <button type="button" class="btn btn-sm mode-btn" id="prompt-mode-tensor" aria-pressed="true">
+              <span data-icon="tensorMode"></span> Tensor
+            </button>
+            <button type="button" class="btn btn-sm mode-btn" id="prompt-mode-superposition" aria-pressed="false">
+              <span data-icon="superposition"></span> Superposition
+            </button>
+          </div>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.82rem" id="prompt-folder-wrap">
+          <span>Folder Path (optional)</span>
+          <input type="text" class="input" id="prompt-dialog-folder" maxlength="127" list="all-folders-datalist" autocomplete="off" placeholder="e.g. 2d_matrix" />
+          <datalist id="all-folders-datalist"></datalist>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px">
+          <button type="submit" class="btn" value="cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" value="ok" id="prompt-dialog-ok">Create</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module">/*__INLINE_JS__*/</script>
+</body>
+</html>
