@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>TurnixVariaTensor — Node-Based Plain-Text Tensor Builder</title>
+  <meta name="description" content="TurnixVariaTensor is a single-file, offline, node-based plain-text tensor builder. Combine lists into 1D/2D/3D tensors or superpositions, toggle entries ON/OFF, and export without limits. Try the live demo in your browser." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="TurnixVariaTensor home">
+        <img src="assets/logo.svg" alt="" width="32" height="32" />
+        <span>TurnixVariaTensor</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#how" data-i18n="navHow">How it works</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#screenshots" data-i18n="navShots">Screenshots</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh-HK" aria-pressed="false">繁中</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">Single HTML file · 100% offline · zero dependencies</p>
+          <h1>TurnixVariaTensor</h1>
+          <p class="subtitle" data-i18n="subtitle">Node-Based Plain-Text Tensor Builder</p>
+          <p class="lede" data-i18n="lede">Wire plain-text lists together to build every combination — 1D lists, 2D matrices, 3D tensors — or join them end-to-end as a superposition. Switch any entry ON or OFF, then export as much as you want.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="app/" id="cta-demo" data-i18n="ctaDemo">Launch Live Demo</a>
+            <a class="btn" href="https://github.com/cchikachika/TurnixVariaTensor/releases/latest/download/TurnixVariaTensor.html" id="cta-download" data-i18n="ctaDownload">Download .html</a>
+            <a class="btn btn-ghost" href="https://github.com/cchikachika/TurnixVariaTensor" id="cta-source" data-i18n="ctaSource">Source on GitHub</a>
+          </div>
+          <p class="fineprint" data-i18n="demoNote">The demo runs entirely in your browser. Your nodes are stored locally in this browser only — nothing is uploaded.</p>
+        </div>
+        <figure class="window hero-shot">
+          <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="screenshots/01_overview.png" width="1600" height="900" fetchpriority="high"
+               alt="TurnixVariaTensor workspace: node tree on the left, connected 2D and 3D tensor nodes on the canvas" data-i18n-alt="altHero" />
+        </figure>
+      </div>
+    </section>
+
+    <aside class="wrap disclaimer" role="note" aria-labelledby="disclaimer-title">
+      <img src="assets/chicks.svg" alt="" width="56" height="56" />
+      <div>
+        <h2 id="disclaimer-title" data-i18n="discTitle">Vibe-coded project — no warranty</h2>
+        <p data-i18n="discBody">TurnixVariaTensor was built through AI-assisted "vibe coding" and is provided AS IS, without warranty of any kind. Use it at your own risk and keep your own backups of important .txt files.</p>
+      </div>
+    </aside>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 class="section-title" id="how-title" data-i18n="howTitle">How it works</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <h3 data-i18n="step1T">Write plain-text lists</h3>
+            <p data-i18n="step1B">Each node is a simple list of text entries, saved as its own .txt file. Paste many entries at once by separating them with Tab or new lines.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3 data-i18n="step2T">Wire nodes together</h3>
+            <p data-i18n="step2B">Drag from a node's edge to another node. Tensor mode (⊗) builds every combination of up to 3 inputs; Superposition mode (⊕) joins 2 or more lists end-to-end.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3 data-i18n="step3T">Toggle and export</h3>
+            <p data-i18n="step3B">Double-click a node to switch entries ON (1) or OFF (0), then export the full file or only the active items — with no size limit.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 class="section-title" id="features-title" data-i18n="featTitle">Features</h2>
+        <ul class="features">
+          <li><span class="glyph" aria-hidden="true">⊗</span><h3 data-i18n="f1T">Tensor mode</h3><p data-i18n="f1B">Combine up to 3 lists into 1D, 2D, or 3D tensors with a custom join separator. Page through slices or lay them all out with Plain View.</p></li>
+          <li><span class="glyph" aria-hidden="true">⊕</span><h3 data-i18n="f2T">Superposition mode</h3><p data-i18n="f2B">Join 2 or more lists into one flat list without multiplying them. Drag inputs to reorder.</p></li>
+          <li><span class="glyph" aria-hidden="true">∞</span><h3 data-i18n="f3T">No export limit</h3><p data-i18n="f3B">Handles millions of rows and streams .txt exports straight to disk — full files, active items only, or straight to the clipboard.</p></li>
+          <li><span class="glyph" aria-hidden="true">.txt</span><h3 data-i18n="f4T">Plain-text files</h3><p data-i18n="f4B">Every node is a readable .txt file with a short header and 1/0 rows. Open a folder on your disk as its own workspace.</p></li>
+          <li><span class="glyph" aria-hidden="true">↺</span><h3 data-i18n="f5T">Built-in versions</h3><p data-i18n="f5B">Write a change log, save a New Version, compare changes line by line, and restore with Use Selected Version.</p></li>
+          <li><span class="glyph" aria-hidden="true">2×</span><h3 data-i18n="f6T">Sharp at any size</h3><p data-i18n="f6B">WebGPU canvas with vector text that stays crisp when zoomed, UI scale from 1.0x to 2.0x, and automatic Noto CJK HK / JP fonts.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <h2 class="section-title" id="shots-title" data-i18n="shotsTitle">Screenshots</h2>
+        <div class="gallery">
+          <figure>
+            <a href="screenshots/02_tensor_2d.png" class="window"><img src="screenshots/02_tensor_2d.png" width="1600" height="900" loading="lazy" alt="" data-i18n-alt="s2" /></a>
+            <figcaption data-i18n="s2">Double-click a node to toggle each combination ON or OFF.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/03_tensor_3d.png" class="window"><img src="screenshots/03_tensor_3d.png" width="1600" height="900" loading="lazy" alt="" data-i18n-alt="s3" /></a>
+            <figcaption data-i18n="s3">A 3D node: 3 × 3 × 3 = 27 combinations, with bulk All ON / All OFF / Invert.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/05_plain_view.png" class="window"><img src="screenshots/05_plain_view.png" width="1600" height="900" loading="lazy" alt="" data-i18n-alt="s5" /></a>
+            <figcaption data-i18n="s5">Plain View lays out every slice of a 3D node directly on the canvas.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/04_context_menu.png" class="window"><img src="screenshots/04_context_menu.png" width="1600" height="900" loading="lazy" alt="" data-i18n-alt="s4" /></a>
+            <figcaption data-i18n="s4">Right-click for Superposition Mode, Plain View, full screen panel, and Export Active Item to txt.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/09_tensor_grid_3d.png" class="window"><img src="screenshots/09_tensor_grid_3d.png" width="1600" height="900" loading="lazy" alt="" data-i18n-alt="s9" /></a>
+            <figcaption data-i18n="s9">Tensor Grid shows each slice as a table; step through pages with C1 / C2 / C3.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/07_version_history.png" class="window"><img src="screenshots/07_version_history.png" width="1600" height="900" loading="lazy" alt="" data-i18n-alt="s7" /></a>
+            <figcaption data-i18n="s7">Version history with line-by-line changes and Use Selected Version.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta" aria-labelledby="cta-title">
+      <div class="wrap final-cta-inner">
+        <img src="assets/tensor-bird.svg" alt="" width="96" height="96" />
+        <h2 id="cta-title" data-i18n="ctaTitle">Try it now — no install, no sign-up</h2>
+        <div class="cta-row cta-center">
+          <a class="btn btn-primary" href="app/" data-i18n="ctaDemo">Launch Live Demo</a>
+          <a class="btn" href="https://github.com/cchikachika/TurnixVariaTensor/releases/latest/download/TurnixVariaTensor.html" data-i18n="ctaDownload">Download .html</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">TurnixVariaTensor</p>
+        <p data-i18n="footDisc">Vibe-coded project. Provided AS IS, WITHOUT WARRANTY OF ANY KIND.</p>
+      </div>
+      <div>
+        <h2 class="footer-h" data-i18n="fontsTitle">Fonts</h2>
+        <p data-i18n="fontsBody">TurnixVariaTensor does not bundle or download any font files. It only asks your system for these fonts by name and uses them if they are installed: Noto Sans CJK (HK / JP), Inter, and JetBrains Mono — all licensed under the SIL Open Font License 1.1. Noto is a trademark of Google LLC. Otherwise your system's default fonts are used.</p>
+        <p><a href="https://openfontlicense.org/" data-i18n="fontsLink">SIL Open Font License 1.1</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/i18n.js"></script>
+</body>
+</html>

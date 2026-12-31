@@ -53,5 +53,11 @@ if (/https?:\/\//i.test(htmlWithoutSvgNs)) {
 fs.mkdirSync(path.dirname(distFile), { recursive: true });
 fs.writeFileSync(distFile, html, 'utf8');
 
+// Live demo for GitHub Pages (served from /docs on main)
+const demoFile = path.join(__dirname, 'docs', 'app', 'index.html');
+fs.mkdirSync(path.dirname(demoFile), { recursive: true });
+fs.writeFileSync(demoFile, html, 'utf8');
+
 const bytes = Buffer.byteLength(html, 'utf8');
 console.log(`Compiled single-file app: ${distFile} (${(bytes / 1024).toFixed(1)} KB, 0 external dependencies)`);
+console.log(`Live demo copy: ${demoFile}`);

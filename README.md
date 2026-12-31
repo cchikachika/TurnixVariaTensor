@@ -2,6 +2,8 @@
 
 **[English](#en) · [日本語](#jp) · [繁體中文（香港）](#hk)**
 
+**[▶ Live Demo / ライブデモ / 線上示範](https://cchikachika.github.io/TurnixVariaTensor/)** · **[⬇ Download / ダウンロード / 下載](https://github.com/cchikachika/TurnixVariaTensor/releases/latest)**
+
 ![TurnixVariaTensor overview](docs/screenshots/01_overview.png)
 
 > [!WARNING]
@@ -27,7 +29,7 @@
 
 ### Quick Start (GitHub Release)
 
-1. Download **`TurnixVariaTensor.html`** from the **Releases** page.
+1. Try the **[Live Demo](https://cchikachika.github.io/TurnixVariaTensor/)** in your browser, or download **`TurnixVariaTensor.html`** from the **Releases** page.
 2. Open `TurnixVariaTensor.html` directly in any modern browser (Chromium-based browsers recommended for full WebGPU and local `Disk Folder` access).
 3. Drag nodes from the left **Node `.txt` Tree** onto the canvas (or press `N` to create a node), drag from a node's outer border rim to another node to connect wires, and **double-click** any node to inspect and toggle entries.
 
@@ -138,8 +140,18 @@ Requires **Node.js 18+** only (`0` npm packages):
 
 ```bash
 node build.mjs
-# Outputs: dist/TurnixVariaTensor.html
+# Outputs: dist/TurnixVariaTensor.html (+ docs/app/index.html for the live demo)
 ```
+
+### Fonts
+
+TurnixVariaTensor does **not** bundle, embed, or download any font files. It only requests the following fonts by name and uses them if they are already installed on your system; otherwise your system's default fonts are used:
+
+- **Noto Sans CJK HK / JP** — SIL Open Font License 1.1 (Noto is a trademark of Google LLC)
+- **Inter** — SIL Open Font License 1.1
+- **JetBrains Mono** — SIL Open Font License 1.1
+
+License text: [SIL Open Font License 1.1](https://openfontlicense.org/)
 
 ### Disclaimer
 
@@ -161,7 +173,7 @@ node build.mjs
 
 ### クイックスタート（GitHub Release）
 
-1. **Releases** ページから **`TurnixVariaTensor.html`** をダウンロードします。
+1. ブラウザーで **[ライブデモ](https://cchikachika.github.io/TurnixVariaTensor/)** を試すか、**Releases** ページから **`TurnixVariaTensor.html`** をダウンロードします。
 2. モダンブラウザーで `TurnixVariaTensor.html` を直接開くだけで起動します（WebGPUおよびローカルの `Disk Folder` 連携には Chromium 系ブラウザーを推奨）。
 3. 左側の **Node `.txt` Tree** からノードをキャンバスへドラッグ＆ドロップ（または `N` キーで新規作成）し、ノード外周リムをドラッグして他のノードへ接続、ノードを**ダブルクリック**すると右側の内容パネルが開きます。
 
@@ -272,8 +284,18 @@ node build.mjs
 
 ```bash
 node build.mjs
-# 出力先: dist/TurnixVariaTensor.html
+# 出力先: dist/TurnixVariaTensor.html（ライブデモ用に docs/app/index.html も出力）
 ```
+
+### フォント
+
+TurnixVariaTensor はフォントファイルを**同梱・埋め込み・ダウンロードしません**。以下のフォントを名前で指定し、システムにインストール済みの場合のみ使用します（未インストールの場合はシステム標準フォントを使用）：
+
+- **Noto Sans CJK HK / JP** — SIL Open Font License 1.1（Noto は Google LLC の商標です）
+- **Inter** — SIL Open Font License 1.1
+- **JetBrains Mono** — SIL Open Font License 1.1
+
+ライセンス全文：[SIL Open Font License 1.1](https://openfontlicense.org/)
 
 ### 免責事項
 
@@ -295,7 +317,7 @@ node build.mjs
 
 ### 快速開始（GitHub Release）
 
-1. 前往 **Releases** 頁面下載 **`TurnixVariaTensor.html`**。
+1. 直接在瀏覽器試用 **[線上示範](https://cchikachika.github.io/TurnixVariaTensor/)**，或前往 **Releases** 頁面下載 **`TurnixVariaTensor.html`**。
 2. 直接以任何現代瀏覽器開啟 `TurnixVariaTensor.html` 即可使用（建議使用 Chromium 核心瀏覽器以獲得完整 WebGPU 及本機 `Disk Folder` 資料夾讀寫支援）。
 3. 從左方 **Node `.txt` Tree** 將節點拖放至畫布（或按 `N` 新增節點），從節點外框邊緣拖曳至另一節點即可建立連線，**雙擊（Double-click）**任何節點即可開啟右方內容面板編輯項目。
 
@@ -406,8 +428,18 @@ node build.mjs
 
 ```bash
 node build.mjs
-# 輸出檔案: dist/TurnixVariaTensor.html
+# 輸出檔案: dist/TurnixVariaTensor.html（另輸出 docs/app/index.html 作線上示範）
 ```
+
+### 字型
+
+TurnixVariaTensor **不會**內附、嵌入或下載任何字型檔案，只會以名稱指定以下字型，並僅在系統已安裝時使用（如未安裝則使用系統預設字型）：
+
+- **Noto Sans CJK HK / JP** — SIL Open Font License 1.1（Noto 為 Google LLC 的商標）
+- **Inter** — SIL Open Font License 1.1
+- **JetBrains Mono** — SIL Open Font License 1.1
+
+授權條款全文：[SIL Open Font License 1.1](https://openfontlicense.org/)
 
 ### 免責聲明
 
