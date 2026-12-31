@@ -948,22 +948,72 @@ export class TensorGraph {
     return true;
   }
 
+  /**
+   * Read-only preview of what setNodeMode() would change, so the UI can warn before a destructive switch.
+   * A node is "at risk" when it already has connected inputs or feeds other nodes.
+   */
+  previewNodeModeChange(nodeIds, targetMode = 'toggle') {
+    const ids = typeof nodeIds === 'string' ? [nodeIds] : Array.from(nodeIds || []);
+    const targets = ids.map(id => this.nodes.get(id)).filter(Boolean);
+    const modeOf = n => (n.mode === 'superposition' ? 'superposition' : 'tensor');
+    const resolvedMode = targetMode === 'toggle'
+      ? (targets.length && targets.every(n => n.mode === 'superposition') ? 'tensor' : 'superposition')
+      : (targetMode === 'superposition' ? 'superposition' : 'tensor');
+    const affected = [];
+    const downstreamSet = new Set();
+    for (const n of targets) {
+      if (modeOf(n) === resolvedMode) continue;
+      const connectedInputs = (n.inputs || []).filter(Boolean).length;
+      let downstream = 0;
+      for (const other of this.nodes.values()) {
+        if (other.id !== n.id && (other.inputs || []).includes(n.id)) {
+          downstream++;
+          downstreamSet.add(other.id);
+        }
+      }
+      const overrides = n.disabledCells?.size || 0;
+      const resetStates = n.defaultCellOn === false
+        ? Math.max(0, getNodeTotalRows(n) - overrides)
+        : overrides;
+      affected.push({
+        id: n.id,
+        name: n.name || n.id,
+        connectedInputs,
+        downstream,
+        defaultAllOff: n.defaultCellOn === false,
+        resetStates,
+        droppedInputs: resolvedMode === 'tensor' ? Math.max(0, connectedInputs - 3) : 0,
+        plainViewOff: resolvedMode === 'superposition' && Boolean(n.plainView)
+      });
+    }
+    const atRisk = affected.filter(a => a.connectedInputs > 0 || a.downstream > 0);
+    return {
+      mode: resolvedMode,
+      changed: affected.length > 0,
+      affected,
+      atRisk,
+      uniqueDownstream: downstreamSet.size
+    };
+  }
+
   setNodeMode(nodeIds, targetMode = 'toggle') {
     const ids = typeof nodeIds === 'string' ? [nodeIds] : Array.from(nodeIds || []);
     const targets = ids.map(id => this.nodes.get(id)).filter(Boolean);
     if (!targets.length) return { changed: false, mode: 'tensor', trimmedInputs: 0 };
 
+    const modeOf = n => (n.mode === 'superposition' ? 'superposition' : 'tensor');
     const resolvedMode = targetMode === 'toggle'
       ? (targets.every(n => n.mode === 'superposition') ? 'tensor' : 'superposition')
       : (targetMode === 'superposition' ? 'superposition' : 'tensor');
 
-    if (targets.every(n => (n.mode === 'superposition' ? 'superposition' : 'tensor') === resolvedMode)) {
+    if (targets.every(n => modeOf(n) === resolvedMode)) {
       return { changed: false, mode: resolvedMode, trimmedInputs: 0 };
     }
 
     this.pushUndo();
     let trimmedInputs = 0;
     for (const n of targets) {
+      if (modeOf(n) === resolvedMode) continue;
       n.mode = resolvedMode;
       n.disabledCells.clear();
       n.defaultCellOn = true;

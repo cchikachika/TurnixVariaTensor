@@ -674,6 +674,57 @@ function openPromptDialog({ title, label, defaultValue = '', folderValue = '', s
   inp.select();
 }
 
+// Destructive Tensor <-> Superposition switch guard: only warns for nodes already wired into the graph.
+let modeConfirmCallback = null;
+function requestNodeModeChange(nodeIds, targetMode, onApplied) {
+  const ids = Array.from(nodeIds || []);
+  const preview = graph.previewNodeModeChange(ids, targetMode);
+  if (!preview.changed) return;
+  const apply = () => {
+    const res = graph.setNodeMode(ids, preview.mode);
+    if (res.changed) onApplied(res);
+  };
+  if (!preview.atRisk.length) { apply(); return; }
+
+  const toSuper = preview.mode === 'superposition';
+  const modeLabel = toSuper ? 'Superposition (⊕)' : 'Tensor (⊗)';
+  const fromLabel = toSuper ? 'Tensor (⊗)' : 'Superposition (⊕)';
+  const risk = preview.atRisk;
+  const sum = key => preview.affected.reduce((t, a) => t + (typeof a[key] === 'boolean' ? (a[key] ? 1 : 0) : a[key]), 0);
+  const downstream = preview.uniqueDownstream;
+  const resetStates = sum('resetStates');
+  const droppedInputs = sum('droppedInputs');
+  const plainOff = sum('plainViewOff');
+
+  document.getElementById('mode-confirm-title').textContent = `Switch to ${toSuper ? 'Superposition' : 'Tensor'} mode?`;
+  document.getElementById('mode-confirm-lead').textContent = risk.length === 1
+    ? `"${risk[0].name}" is already connected. Switching it from ${fromLabel} to ${modeLabel} is destructive:`
+    : `${risk.length} selected nodes are already connected. Switching them from ${fromLabel} to ${modeLabel} is destructive:`;
+  const its = risk.length === 1 ? 'Its' : 'Their';
+  const items = [
+    toSuper
+      ? `${its} output changes from every combination of the inputs to the inputs joined end-to-end.`
+      : `${its} output changes from the inputs joined end-to-end to every combination of the inputs.`
+  ];
+  if (downstream > 0) {
+    items.push(downstream === 1
+      ? `1 node using ${its.toLowerCase()} output will be recalculated, and its ON/OFF choices may no longer match.`
+      : `${downstream} nodes using ${its.toLowerCase()} output will be recalculated, and their ON/OFF choices may no longer match.`);
+  }
+  if (resetStates > 0) items.push(`${resetStates} entr${resetStates === 1 ? 'y' : 'ies'} switched OFF will be reset to ON.`);
+  if (droppedInputs > 0) items.push(`Tensor mode takes at most 3 inputs: ${droppedInputs} extra connection${droppedInputs === 1 ? '' : 's'} will be removed.`);
+  if (plainOff > 0) items.push('Plain View will be turned off.');
+  const list = document.getElementById('mode-confirm-list');
+  list.replaceChildren(...items.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  document.getElementById('mode-confirm-ok').textContent = `Switch to ${toSuper ? 'Superposition' : 'Tensor'}`;
+
+  const dlg = document.getElementById('mode-confirm-dialog');
+  modeConfirmCallback = apply;
+  dlg.returnValue = '';
+  dlg.showModal();
+  document.getElementById('mode-confirm-cancel').focus();
+}
+
 function setupDialogs() {
   // Fallback for <dialog closedby="any"> where browser lacks closedBy property
   if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
@@ -690,6 +741,16 @@ function setupDialogs() {
 
   document.getElementById('prompt-mode-tensor')?.addEventListener('click', () => syncPromptModeButtons('tensor'));
   document.getElementById('prompt-mode-superposition')?.addEventListener('click', () => syncPromptModeButtons('superposition'));
+
+  const mDlg = document.getElementById('mode-confirm-dialog');
+  mDlg.addEventListener('close', () => {
+    const cb = modeConfirmCallback;
+    modeConfirmCallback = null;
+    const ok = mDlg.returnValue === 'ok';
+    mDlg.returnValue = '';
+    if (ok && cb) cb();
+    else setStatus('Mode switch cancelled.');
+  });
 
   const pDlg = document.getElementById('prompt-dialog');
   pDlg.addEventListener('close', () => {
@@ -1840,8 +1901,7 @@ function executeContextCommand(cmd) {
   } else if (cmd === 'new-node') {
     promptCreateNode('', lastContextWorld);
   } else if (cmd === 'superposition-mode') {
-    const res = graph.setNodeMode(graph.selectedIds, 'toggle');
-    if (res.changed) {
+    requestNodeModeChange(graph.selectedIds, 'toggle', (res) => {
       if (res.mode === 'superposition') {
         setStatus('Switched node(s) to Superposition mode (joins 2 or more connected nodes directly without producing a tensor).');
       } else {
@@ -1849,7 +1909,7 @@ function executeContextCommand(cmd) {
         setStatus(`Switched node(s) to Tensor mode${trimNote}.`);
       }
       refreshAllUI();
-    }
+    });
   } else if (cmd === 'plain-view') {
     const enabled = graph.togglePlainView(graph.selectedIds);
     setStatus(enabled
@@ -2819,17 +2879,18 @@ function setupControlsAndShortcuts() {
   });
 
   const applyInspectedNodeMode = (targetMode) => {
-    if (!graph.inspectedId) return;
-    const res = graph.setNodeMode([graph.inspectedId], targetMode);
-    if (!res.changed) return;
-    const node = graph.nodes.get(graph.inspectedId);
-    if (res.mode === 'superposition') {
-      setStatus(`Switched ${node?.name || 'node'} to Superposition mode (joins 2 or more nodes without producing a tensor).`);
-    } else {
-      const trimNote = res.trimmedInputs > 0 ? ` (kept first 3 connected inputs)` : '';
-      setStatus(`Switched ${node?.name || 'node'} to Tensor mode${trimNote}.`);
-    }
-    refreshAllUI({ keepInspectorInputs: true });
+    const nodeId = graph.inspectedId;
+    if (!nodeId) return;
+    requestNodeModeChange([nodeId], targetMode, (res) => {
+      const node = graph.nodes.get(nodeId);
+      if (res.mode === 'superposition') {
+        setStatus(`Switched ${node?.name || 'node'} to Superposition mode (joins 2 or more nodes without producing a tensor).`);
+      } else {
+        const trimNote = res.trimmedInputs > 0 ? ` (kept first 3 connected inputs)` : '';
+        setStatus(`Switched ${node?.name || 'node'} to Tensor mode${trimNote}.`);
+      }
+      refreshAllUI({ keepInspectorInputs: true });
+    });
   };
   document.getElementById('btn-mode-tensor').addEventListener('click', () => applyInspectedNodeMode('tensor'));
   document.getElementById('btn-mode-superposition').addEventListener('click', () => applyInspectedNodeMode('superposition'));
@@ -3273,7 +3334,7 @@ function setupControlsAndShortcuts() {
   // Global Keyboard Shortcuts
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && inspectorFullscreen && !e.defaultPrevented) {
-      const anyDialogOpen = document.getElementById('prompt-dialog')?.open || document.getElementById('git-dialog')?.open;
+      const anyDialogOpen = Boolean(document.querySelector('dialog[open]'));
       const folderMenuOpen = !document.getElementById('insp-folder-menu')?.hidden;
       let ctxOpen = false;
       try { ctxOpen = Boolean(document.getElementById('ctx-menu')?.matches(':popover-open')); } catch (_) {}
@@ -3285,6 +3346,8 @@ function setupControlsAndShortcuts() {
       }
     }
 
+    // Never run canvas shortcuts (Delete, Ctrl+Z, ...) behind an open modal dialog
+    if (document.querySelector('dialog[open]')) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     const mod = e.ctrlKey || e.metaKey;

@@ -1490,6 +1490,39 @@ dialog::backdrop {
   height: auto;
 }
 
+/* Destructive Mode Switch Warning */
+.confirm-lead {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.confirm-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+.confirm-list li::marker { color: var(--off-red); }
+.confirm-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+.btn-danger-solid:not(:disabled) {
+  color: var(--off-red);
+  background: var(--off-bg);
+}
+
 .dialog-hdr {
   position: relative;
   z-index: 1;

@@ -394,6 +394,25 @@
     </form>
   </dialog>
 
+  <!-- Native Modal Dialog: Destructive Mode Switch Warning (Tensor <-> Superposition) -->
+  <dialog id="mode-confirm-dialog" closedby="any" aria-labelledby="mode-confirm-title" aria-describedby="mode-confirm-body">
+    <form method="dialog" class="dialog-box dialog-sm">
+      <div class="dialog-hdr">
+        <h1 id="mode-confirm-title">Switch mode?</h1>
+        <button class="btn btn-icon" value="cancel" type="submit" aria-label="Cancel"><span data-icon="close"></span></button>
+      </div>
+      <div class="dialog-content" id="mode-confirm-body">
+        <p class="confirm-lead" id="mode-confirm-lead"></p>
+        <ul class="confirm-list" id="mode-confirm-list"></ul>
+        <p class="confirm-note">You can undo this with Ctrl+Z.</p>
+        <div class="confirm-actions">
+          <button type="submit" class="btn" value="cancel" id="mode-confirm-cancel" autofocus>Cancel</button>
+          <button type="submit" class="btn btn-danger btn-danger-solid" value="ok" id="mode-confirm-ok">Switch</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <script type="module">/*__INLINE_JS__*/</script>
 </body>
 </html>
